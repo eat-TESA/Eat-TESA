@@ -3,10 +3,10 @@ import folium
 from streamlit_folium import st_folium
 import hashlib
 
-# Configuración de la página
+
 st.set_page_config(page_title="eat-TESA", page_icon="🍴", layout="wide")
 
-# CSS para ocultar la barra superior, marcas flotantes, código e interfaz de desarrollador
+
 st.markdown("""
     <style>
     /* Ocultar menú principal, header y barra de herramientas de Streamlit Cloud */
@@ -85,6 +85,102 @@ ESTABLECIMIENTOS = [
         "pago": "Efectivo y Transferencia",
         "menu": [("Gorditas", "$20"), ("Torta de jamon", "$30")]
     }
+
+    ESTABLECIMIENTOS = [
+    {
+        "id": 1,
+        "nombre": "Zabdy (Billar y Antojitos)",
+        "categoria": "Comida",
+        "lat": 19.727554,
+        "lng": -98.467488,
+        "direccion": "Calle Cierra alta, alado del estacionamiento",
+        "pago": "Efectivo y Tarjeta",
+        "telefono": "775 120 8696",
+        "ingredientes": [
+            "Bistec", "Longaniza", "Campechano", "Pastor", 
+            "Carne Enchilada", "Alambre", "Suadero", "Pollo"
+        ],
+        "menu": [
+            ("Huaraches", "$32"),
+            ("Burrito", "$42"),
+            ("Taco Grande", "$20"),
+            ("Taco Chico", "$14"),
+            ("Tortas", "$32"),
+            ("Enchiladas", "$7"),
+            ("Quesadillas Chica", "$12"),
+            ("Quesadilla Grande", "$27"),
+            ("Enchiladas suizas", "$32"),
+            ("Envueltos", "$32"),
+            ("Gringas", "$32"),
+            ("Chilaquiles", "$32"),
+            ("Sincronizada Grande", "$30"),
+            ("Sincronizada Chica", "$15"),
+            ("Molletes", "$32"),
+            ("Guajolota", "$37"),
+            ("Tacocho", "$25"),
+            ("Maruchan", "$25"),
+            ("Pambaso", "$30")
+        ]
+    },
+    {
+        "id": 2,
+        "nombre": "La Esquinita",
+        "categoria": "Comida",
+        "lat": 19.727800,  # <-- Ajustar coordenada exacta
+        "lng": -98.467600, # <-- Ajustar coordenada exacta
+        "direccion": "Col. Las Peñitas (Por confirmar)",
+        "pago": "Efectivo",
+        "ingredientes": [
+            "Pollo", "Queso", "Chicharrón", "Papa", 
+            "Tinga", "Chorizo", "Bistec c/ nopales", 
+            "Longaniza c/ papas", "El guisado del día"
+        ],
+        "menu": [
+            ("Sopes", "$10"),
+            ("Tacos (pollo/queso)", "$15"),
+            ("Tlocoyos (chicharrón, papa)", "$10"),
+            ("Enchiladas", "$6 c/u"),
+            ("Quesadillas (tinga, queso, chorizo)", "$15"),
+            ("Gorditas (tinga)", "$30"),
+            ("Tacos dorados (pollo)", "$22"),
+            ("Tacos de guisado", "$24"),
+            ("Botanas (Dulces, Chicharrones, Papas, Nieves, Gomi-Bang)", "Consultar en local")
+        ]
+    },
+    {
+        "id": 3,
+        "nombre": "Bean Coffee Piknik",
+        "categoria": "Comida",
+        "lat": 19.728100,  # <-- Ajustar coordenada exacta
+        "lng": -98.467500, # <-- Ajustar coordenada exacta
+        "direccion": "Col. Las Peñitas (Por confirmar)",
+        "pago": "Efectivo y Transferencia",
+        "menu": [
+            ("Frappé Red kiss", "$35"),
+            ("Frappé Blueberry", "$60"),
+            ("Frappé Mokaccino oscuro", "$65"),
+            ("Frappé Matcha", "$65"),
+            ("Frappé Nutella", "$65"),
+            ("Frappé Oreo", "$65"),
+            ("Frappé Taro", "$65"),
+            ("Frappé Chai", "$65"),
+            ("Papas locas", "$30"),
+            ("Vasos locos", "$25"),
+            ("Bowl loco", "$35"),
+            ("Papas a la francesa", "$60"),
+            ("Boneless", "$65"),
+            ("En uno solo (boneless con papas)", "$85"),
+            ("Hotdog", "$30"),
+            ("Orden de Hotdog", "$100"),
+            ("Chilaquiles", "$40"),
+            ("Tulancingueñas", "$50"),
+            ("Envueltos", "$45"),
+            ("Sincronizadas", "$45"),
+            ("Sincronizada Suprema", "$60"),
+            ("Baguettes / Hamburguesas / Sandwiches / Ensaladas", "Consultar en local")
+        ]
+    }
+]
 ]
 
 # Base de datos simulación (en producción conectar con Supabase o Firebase)
