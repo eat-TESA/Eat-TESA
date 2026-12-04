@@ -74,7 +74,7 @@ ESTABLECIMIENTOS = [
         "direccion": "Calle Principal #12, Las Peñitas",
         "pago": "Solo Efectivo",
         "menu": [("Gorditas", "$20"), ("Quesadillas", "$18")]
-    }
+    },
     {
         "id": 4,
         "nombre": "Comida rapida",
@@ -84,7 +84,7 @@ ESTABLECIMIENTOS = [
         "direccion": "Frente a la entrada principal ITESA",
         "pago": "Efectivo y Transferencia",
         "menu": [("Gorditas", "$20"), ("Torta de jamon", "$30")]
-    }
+    },
 
     ESTABLECIMIENTOS = [
     {
