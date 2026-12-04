@@ -74,7 +74,7 @@ ESTABLECIMIENTOS = [
         "direccion": "Calle Principal #12, Las Peñitas",
         "pago": "Solo Efectivo",
         "menu": [("Gorditas", "$20"), ("Quesadillas", "$18")]
-    },
+    }
     {
         "id": 4,
         "nombre": "Comida rapida",
