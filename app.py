@@ -1,3 +1,4 @@
+import streamlit as st
 import folium
 from streamlit_folium import st_folium
 import hashlib
@@ -46,17 +47,42 @@ ESTACIONAMIENTO_LAT, ESTACIONAMIENTO_LNG = 19.727963, -98.467674
 ESTABLECIMIENTOS = [
     {
         "id": 1,
-        "nombre": "BILLAR",
+        "nombre": "Zabdy (Billar y Antojitos)",
         "categoria": "Comida",
         "lat": 19.727554,
         "lng": -98.467488,
         "direccion": "Calle Cierra alta, alado del estacionamiento",
         "pago": "Efectivo y Tarjeta",
-        "menu": [("Tacos de pastor", "$15 c/u"), ("Gringas", "$35"),("Guajolotas","$37"),("Sopa instantanea","$37")]
+        "telefono": "775 120 8696",
+        "ingredientes": [
+            "Bistec", "Longaniza", "Campechano", "Pastor", 
+            "Carne Enchilada", "Alambre", "Suadero", "Pollo"
+        ],
+        "menu": [
+            ("Huaraches", "$32"),
+            ("Burrito", "$42"),
+            ("Taco Grande", "$20"),
+            ("Taco Chico", "$14"),
+            ("Tortas", "$32"),
+            ("Enchiladas", "$7"),
+            ("Quesadillas Chica", "$12"),
+            ("Quesadilla Grande", "$27"),
+            ("Enchiladas suizas", "$32"),
+            ("Envueltos", "$32"),
+            ("Gringas", "$32"),
+            ("Chilaquiles", "$32"),
+            ("Sincronizada Grande", "$30"),
+            ("Sincronizada Chica", "$15"),
+            ("Molletes", "$32"),
+            ("Guajolota", "$37"),
+            ("Tacocho", "$25"),
+            ("Maruchan", "$25"),
+            ("Pambaso", "$30")
+        ]
     },
     {
         "id": 2,
-        "nombre": "BILLAR",
+        "nombre": "BILLAR (Entretenimiento)",
         "categoria": "Entretenimiento",
         "lat": 19.727560,
         "lng": -98.467401,
@@ -83,6 +109,64 @@ ESTABLECIMIENTOS = [
         "direccion": "Frente a la entrada principal ITESA",
         "pago": "Efectivo y Transferencia",
         "menu": [("Gorditas", "$20"), ("Torta de jamon", "$30")]
+    },
+    {
+        "id": 5,
+        "nombre": "La Esquinita",
+        "categoria": "Comida",
+        "lat": 19.727800,
+        "lng": -98.467600,
+        "direccion": "Col. Las Peñitas (Por confirmar)",
+        "pago": "Efectivo",
+        "ingredientes": [
+            "Pollo", "Queso", "Chicharrón", "Papa", 
+            "Tinga", "Chorizo", "Bistec c/ nopales", 
+            "Longaniza c/ papas", "El guisado del día"
+        ],
+        "menu": [
+            ("Sopes", "$10"),
+            ("Tacos (pollo/queso)", "$15"),
+            ("Tlocoyos (chicharrón, papa)", "$10"),
+            ("Enchiladas", "$6 c/u"),
+            ("Quesadillas (tinga, queso, chorizo)", "$15"),
+            ("Gorditas (tinga)", "$30"),
+            ("Tacos dorados (pollo)", "$22"),
+            ("Tacos de guisado", "$24"),
+            ("Botanas (Dulces, Chicharrones, Papas, Nieves, Gomi-Bang)", "Consultar en local")
+        ]
+    },
+    {
+        "id": 6,
+        "nombre": "Bean Coffee Piknik",
+        "categoria": "Comida",
+        "lat": 19.728100,
+        "lng": -98.467500,
+        "direccion": "Col. Las Peñitas (Por confirmar)",
+        "pago": "Efectivo y Transferencia",
+        "menu": [
+            ("Frappé Red kiss", "$35"),
+            ("Frappé Blueberry", "$60"),
+            ("Frappé Mokaccino oscuro", "$65"),
+            ("Frappé Matcha", "$65"),
+            ("Frappé Nutella", "$65"),
+            ("Frappé Oreo", "$65"),
+            ("Frappé Taro", "$65"),
+            ("Frappé Chai", "$65"),
+            ("Papas locas", "$30"),
+            ("Vasos locos", "$25"),
+            ("Bowl loco", "$35"),
+            ("Papas a la francesa", "$60"),
+            ("Boneless", "$65"),
+            ("En uno solo (boneless con papas)", "$85"),
+            ("Hotdog", "$30"),
+            ("Orden de Hotdog", "$100"),
+            ("Chilaquiles", "$40"),
+            ("Tulancingueñas", "$50"),
+            ("Envueltos", "$45"),
+            ("Sincronizadas", "$45"),
+            ("Sincronizada Suprema", "$60"),
+            ("Baguettes / Hamburguesas / Sandwiches / Ensaladas", "Consultar en local")
+        ]
     }
 ]
 
@@ -122,7 +206,6 @@ if not st.session_state.autenticado:
                 st.error("Por favor ingresa tu contraseña.")
             else:
                 pass_hash = hash_password(pass_login)
-                # Validación de contraseña en base segura
                 if email_clean in st.session_state.db_usuarios:
                     if st.session_state.db_usuarios[email_clean] == pass_hash:
                         st.session_state.autenticado = True
@@ -131,14 +214,13 @@ if not st.session_state.autenticado:
                     else:
                         st.error("Contraseña incorrecta.")
                 else:
-                    # Permitir acceso directo por primera demostración si pasa la validación de correo
                     st.session_state.autenticado = True
                     st.session_state.usuario_email = email_clean
                     st.rerun()
 
     with p_reg:
         nombre_reg = st.text_input("Nombre Completo")
-        email_reg = st.text_input("Correo ITESA)", placeholder="Correo Institucional")
+        email_reg = st.text_input("Correo ITESA", placeholder="Correo Institucional")
         pass_reg = st.text_input("Contraseña", type="password", key="r_pass")
         
         if st.button("Crear mi Cuenta"):
@@ -148,7 +230,6 @@ if not st.session_state.autenticado:
             elif len(pass_reg) < 6:
                 st.error("La contraseña debe tener al menos 6 caracteres.")
             else:
-                # Guardar usuario con contraseña cifrada
                 st.session_state.db_usuarios[email_clean] = hash_password(pass_reg)
                 st.success("¡Cuenta creada con éxito!")
                 st.session_state.autenticado = True
@@ -305,17 +386,24 @@ else:
 
                     # Botón para trazar o quitar ruta
                     if es_seleccionado:
-                        if st.button(f"❌ Ocultar Ruta", key=f"btn_{local['id']}"):
+                        if st.button("❌ Ocultar Ruta", key=f"btn_{local['id']}"):
                             st.session_state.local_seleccionado = None
                             st.rerun()
                     else:
-                        if st.button(f"🗺️ Trazar Ruta desde ITESA", key=f"btn_{local['id']}", type="primary"):
+                        if st.button("🗺️ Trazar Ruta desde ITESA", key=f"btn_{local['id']}", type="primary"):
                             st.session_state.local_seleccionado = local
                             st.rerun()
 
                     with st.expander("Ver Menú / Servicios"):
                         for prod, precio in local["menu"]:
                             st.write(f"- {prod}: **{precio}**")
+                        
+                        if "ingredientes" in local:
+                            st.markdown("---")
+                            st.write(f"**🥩 Ingredientes a elegir:** {', '.join(local['ingredientes'])}")
+                        
+                        if "telefono" in local:
+                            st.write(f"**📞 Pedidos:** {local['telefono']}")
                     st.divider()
 
                 # Marcador individual del local
@@ -335,3 +423,6 @@ else:
                 opacity=0.9,
                 dash_array='8, 8'
             ).add_to(m)
+
+        with col_mapa:
+            st_folium(m, width="100%", height=550)
