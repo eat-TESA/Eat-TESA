@@ -212,6 +212,27 @@ ESTABLECIMIENTOS = [
             ("Cuernito de nutella (2 ing)", "$33"),
             ("Cuernito de nutella (3 ing)", "$35")
         ]
+    },
+    {
+        "id": 8,
+        "nombre": "La Cabañita",
+        "categoria": "Comida",
+        "lat": 19.729334361528313,
+        "lng": -98.46626257717116,
+        "direccion": "Col. Las Peñitas / Zona ITESA",
+        "pago": "Efectivo y Transferencia",
+        "menu": [
+            ("Baguette (chorizo con queso, salchicha con queso o pollo a la BBQ)", "$35.00"),
+            ("Cuernito (jamón y queso, nutella con fresa o philadelphia con fresa)", "$35.00"),
+            ("Molletes Sencillos", "$40.00"),
+            ("Molletes con Chorizo", "$50.00"),
+            ("Sincronizadas (3 pzas)", "$40.00"),
+            ("Sandwich (jamón, queso panela o pollo)", "$38.00"),
+            ("Sopa Fría con proteína (huevo hervido, pollo o atún)", "$35.00"),
+            ("Sopa Fría sin proteína", "$25.00"),
+            ("Arroz al Vapor con proteína (huevo hervido, pollo o atún)", "$35.00"),
+            ("Arroz al Vapor sin proteína", "$25.00")
+        ]
     }
 ]
 
