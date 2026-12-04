@@ -239,5 +239,11 @@ if not st.session_state.autenticado:
 # --- APLICACIÓN PRINCIPAL ---
 else:
     # Encabezado Superior
+# Encabezado Superior
     c1, c2, c3 = st.columns([3, 4, 1])
     with c1:
+        st.markdown("### 🍴 eat-**TESA**")  # <-- Debe llevar 4 espacios adentro de with c1:
+    with c2:
+        st.info(f"👨‍🎓 {st.session_state.usuario_email}")
+    with c3:
+        if st.button("Salir 🚪"):
