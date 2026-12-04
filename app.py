@@ -167,6 +167,222 @@ ESTABLECIMIENTOS = [
             ("Sincronizada Suprema", "$60"),
             ("Baguettes / Hamburguesas / Sandwiches / Ensaladas", "Consultar en local")
         ]
+    },
+    {
+         "import streamlit as st
+import folium
+from streamlit_folium import st_folium
+import hashlib
+
+
+st.set_page_config(page_title="eat-TESA", page_icon="🍴", layout="wide")
+
+
+st.markdown("""
+    <style>
+    /* Ocultar menú principal, header y barra de herramientas de Streamlit Cloud */
+    #MainMenu {visibility: hidden;}
+    header {visibility: hidden;}
+    [data-testid="stHeader"] {display: none !important;}
+    [data-testid="stStatusWidget"] {display: none !important;}
+    .stAppToolbar {display: none !important;}
+    
+    /* Ocultar pie de página estándar */
+    footer {visibility: hidden; display: none !important;}
+    
+    /* Ocultar la barra gris de Embed ("Built with Streamlit / Fullscreen / Edit with GitHub") */
+    [data-testid="stEmbedFooter"] {display: none !important;}
+    div[class*="embedFooter"] {display: none !important;}
+    
+    /* Ocultar insignias flotantes y botones de desarrollador */
+    div[data-testid="stViewerBadge"] {display: none !important;}
+    [class*="viewerBadge"] {display: none !important;}
+    [class*="styles_viewerBadge"] {display: none !important;}
+    .viewerBadge_container__1tA6D {display: none !important;}
+    a[href*="streamlit.io"] {display: none !important;}
+    
+    /* Ocultar opciones de inspección contextual en Streamlit */
+    button[title="View source"] {display: none !important;}
+    </style>
+""", unsafe_allow_html=True)
+
+# Función de seguridad para encriptar contraseñas (SHA-256)
+def hash_password(password: str) -> str:
+    return hashlib.sha256(password.encode('utf-8')).hexdigest()
+
+# Coordenadas de puntos de referencia
+ITESA_LAT, ITESA_LNG = 19.728763, -98.467741
+ESTACIONAMIENTO_LAT, ESTACIONAMIENTO_LNG = 19.727963, -98.467674
+
+# Base de datos de establecimientos en Col. Las Peñitas
+ESTABLECIMIENTOS = [
+    {
+        "id": 1,
+        "nombre": "Zabdy (Billar y Antojitos)",
+        "categoria": "Comida",
+        "lat": 19.727554,
+        "lng": -98.467488,
+        "direccion": "Calle Cierra alta, alado del estacionamiento",
+        "pago": "Efectivo y Tarjeta",
+        "telefono": "775 120 8696",
+        "ingredientes": [
+            "Bistec", "Longaniza", "Campechano", "Pastor", 
+            "Carne Enchilada", "Alambre", "Suadero", "Pollo"
+        ],
+        "menu": [
+            ("Huaraches", "$32"),
+            ("Burrito", "$42"),
+            ("Taco Grande", "$20"),
+            ("Taco Chico", "$14"),
+            ("Tortas", "$32"),
+            ("Enchiladas", "$7"),
+            ("Quesadillas Chica", "$12"),
+            ("Quesadilla Grande", "$27"),
+            ("Enchiladas suizas", "$32"),
+            ("Envueltos", "$32"),
+            ("Gringas", "$32"),
+            ("Chilaquiles", "$32"),
+            ("Sincronizada Grande", "$30"),
+            ("Sincronizada Chica", "$15"),
+            ("Molletes", "$32"),
+            ("Guajolota", "$37"),
+            ("Tacocho", "$25"),
+            ("Maruchan", "$25"),
+            ("Pambaso", "$30")
+        ]
+    },
+    {
+        "id": 2,
+        "nombre": "BILLAR (Entretenimiento)",
+        "categoria": "Entretenimiento",
+        "lat": 19.727560,
+        "lng": -98.467401,
+        "direccion": "Calle Cierra alta, alado del estacionamiento",
+        "pago": "Efectivo y Transferencia",
+        "menu": [("Billar (1 hr)", "$25"), ("Maquinitas", "$1-10")]
+    },
+    {
+        "id": 3,
+        "nombre": "Carnitas y asados",
+        "categoria": "Comida",
+        "lat": 19.727710,
+        "lng": -98.467814,
+        "direccion": "Calle Principal #12, Las Peñitas",
+        "pago": "Solo Efectivo",
+        "menu": [("Gorditas", "$20"), ("Quesadillas", "$18")]
+    },
+    {
+        "id": 4,
+        "nombre": "Comida rapida",
+        "categoria": "Comida",
+        "lat": 19.727560,
+        "lng": -98.467401,
+        "direccion": "Frente a la entrada principal ITESA",
+        "pago": "Efectivo y Transferencia",
+        "menu": [("Gorditas", "$20"), ("Torta de jamon", "$30")]
+    },
+    {
+        "id": 5,
+        "nombre": "La Esquinita",
+        "categoria": "Comida",
+        "lat": 19.727800,
+        "lng": -98.467600,
+        "direccion": "Col. Las Peñitas (Por confirmar)",
+        "pago": "Efectivo",
+        "ingredientes": [
+            "Pollo", "Queso", "Chicharrón", "Papa", 
+            "Tinga", "Chorizo", "Bistec c/ nopales", 
+            "Longaniza c/ papas", "El guisado del día"
+        ],
+        "menu": [
+            ("Sopes", "$10"),
+            ("Tacos (pollo/queso)", "$15"),
+            ("Tlocoyos (chicharrón, papa)", "$10"),
+            ("Enchiladas", "$6 c/u"),
+            ("Quesadillas (tinga, queso, chorizo)", "$15"),
+            ("Gorditas (tinga)", "$30"),
+            ("Tacos dorados (pollo)", "$22"),
+            ("Tacos de guisado", "$24"),
+            ("Botanas (Dulces, Chicharrones, Papas, Nieves, Gomi-Bang)", "Consultar en local")
+        ]
+    },
+    {
+        "id": 6,
+        "nombre": "Bean Coffee Piknik",
+        "categoria": "Comida",
+        "lat": 19.728100,
+        "lng": -98.467500,
+        "direccion": "Col. Las Peñitas (Por confirmar)",
+        "pago": "Efectivo y Transferencia",
+        "menu": [
+            ("Frappé Red kiss", "$35"),
+            ("Frappé Blueberry", "$60"),
+            ("Frappé Mokaccino oscuro", "$65"),
+            ("Frappé Matcha", "$65"),
+            ("Frappé Nutella", "$65"),
+            ("Frappé Oreo", "$65"),
+            ("Frappé Taro", "$65"),
+            ("Frappé Chai", "$65"),
+            ("Papas locas", "$30"),
+            ("Vasos locos", "$25"),
+            ("Bowl loco", "$35"),
+            ("Papas a la francesa", "$60"),
+            ("Boneless", "$65"),
+            ("En uno solo (boneless con papas)", "$85"),
+            ("Hotdog", "$30"),
+            ("Orden de Hotdog", "$100"),
+            ("Chilaquiles", "$40"),
+            ("Tulancingueñas", "$50"),
+            ("Envueltos", "$45"),
+            ("Sincronizadas", "$45"),
+            ("Sincronizada Suprema", "$60"),
+            ("Baguettes / Hamburguesas / Sandwiches / Ensaladas", "Consultar en local")
+        ]
+    },
+    {
+        "id": 7,
+        "nombre": "La Cafe",
+        "categoria": "Comida",
+        "lat": 19.729966999165818,
+        "lng": -98.46693689425324,
+        "direccion": "Col. Las Peñitas / Zona ITESA",
+        "pago": "Efectivo",
+        "menu": [
+            ("Sandwich jamón", "$25"),
+            ("Sandwich pollo", "$35"),
+            ("Cuernito jamón", "$35"),
+            ("Cuernito pollo", "$40"),
+            ("Baguette pollo", "$47"),
+            ("Baguette pollo bbq", "$50"),
+            ("Baguette jamón", "$39"),
+            ("Hamburguesa", "$50"),
+            ("Hot dog (1 pz)", "$22"),
+            ("Hot dog (3 pz)", "$60"),
+            ("Molletes (4 pz)", "$40"),
+            ("Sincronizada", "$30"),
+            ("Torta milanesa con quesillo", "$45"),
+            ("Torta salchicha con quesillo", "$40"),
+            ("Torta pastor", "$45"),
+            ("Huevo al gusto + café", "$55"),
+            ("Coctel de fruta", "$40"),
+            ("Enchiladas (4)", "$45"),
+            ("Chilaquiles con pollo deshebrado", "$45"),
+            ("Tulancingueñas (3)", "$45"),
+            ("Enchiladas suizas", "$55"),
+            ("Tacos dorados (4)", "$44"),
+            ("Ensalada pollo", "$55"),
+            ("Ensalada dulce", "$55"),
+            ("Café", "$15"),
+            ("Café con leche", "$20"),
+            ("Chocolate", "$22"),
+            ("Té", "$17"),
+            ("Capuccino", "$32"),
+            ("Frappe (Mm's, Moka, Oreo)", "$45"),
+            ("Agua de fruta", "$17"),
+            ("Cuernito de nutella (1 ing)", "$29"),
+            ("Cuernito de nutella (2 ing)", "$33"),
+            ("Cuernito de nutella (3 ing)", "$35")
+        ]
     }
 ]
 
